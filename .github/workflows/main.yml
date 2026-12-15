@@ -38,15 +38,17 @@ jobs:
             const fs = require("fs");
             const j = JSON.parse(fs.readFileSync("app.json", "utf8"));
             j.expo.name = "Avvari Silks";
-            j.expo.slug = "avvari-silks-app";
+            j.expo.slug = "avvari-silks";
             j.expo.android = { ...(j.expo.android || {}), package: "com.avvarisilks.app" };
             fs.writeFileSync("app.json", JSON.stringify(j, null, 2));
           '
           npx expo prebuild -p android --non-interactive
           sed -i '/enableMinifyInReleaseBuilds/d' android/gradle.properties
           sed -i '/enableShrinkResourcesInReleaseBuilds/d' android/gradle.properties
+          sed -i '/expo.inlineModules.watchedDirectories/d' android/gradle.properties
           echo "android.enableMinifyInReleaseBuilds=false" >> android/gradle.properties
           echo "android.enableShrinkResourcesInReleaseBuilds=false" >> android/gradle.properties
+          echo "expo.inlineModules.watchedDirectories=[]" >> android/gradle.properties
           chmod +x android/gradlew
           cd android
           ./gradlew assembleRelease
